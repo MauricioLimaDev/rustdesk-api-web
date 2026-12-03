@@ -1,6 +1,9 @@
 <template>
   <div class="setting">
     <div class="menu-item">
+      <el-button size="small" :icon="Key" :loading="copiandoSenha" @click="copiarSenha">{{ T('CopiarSenhaCliente') }}</el-button>
+    </div>
+    <div class="menu-item">
       <el-switch
           v-model="isDark"
           style="--el-switch-on-color:#18222c"
@@ -60,7 +63,9 @@
   import { ref } from 'vue'
   import { T } from '@/utils/i18n'
   import { useDark } from '@vueuse/core'
-  import { Sunny, Moon } from '@element-plus/icons'
+  import { Sunny, Moon, Key } from '@element-plus/icons'
+  import { ElMessage } from 'element-plus'
+  import { senhaCliente } from '@/api/download'
 
   const userStore = useUserStore()
   const user = userStore
@@ -77,6 +82,21 @@
   }
   const changeLang = (v) => {
     appStore.changeLang(v)
+  }
+  // Copia a senha predefinida do cliente (sempre à vista, ao lado do tema).
+  const copiandoSenha = ref(false)
+  const copiarSenha = async () => {
+    copiandoSenha.value = true
+    try {
+      const res = await senhaCliente()
+      await navigator.clipboard.writeText(res.data.senha)
+      ElMessage.success(T('SenhaClienteCopiada'))
+    } catch (e) {
+      // Erro da API já aparece pelo interceptor; aqui só o da área de transferência.
+      if (e instanceof Error) ElMessage.error(T('Error'))
+    } finally {
+      copiandoSenha.value = false
+    }
   }
   const isDark = useDark()
   // const toggleDark = useToggle(isDark)

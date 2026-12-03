@@ -30,3 +30,11 @@ export async function baixar (tipo, nome) {
   a.remove()
   URL.revokeObjectURL(url)
 }
+
+// Senha predefinida do cliente (só com login; o valor fica só na VPS).
+export function senhaCliente () {
+  return request({
+    url: '/download/senha',
+    method: 'get',
+  })
+}

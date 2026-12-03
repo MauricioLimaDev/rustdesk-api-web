@@ -613,6 +613,12 @@
   "DownloadClienteNota": {
     "One": "Para as máquinas atendidas: só recebe acesso. Basta instalar; as próximas versões chegam sozinhas. Este link pode ser enviado ao cliente."
   },
+  "CopiarSenhaCliente": {
+    "One": "Copiar senha do cliente"
+  },
+  "SenhaClienteCopiada": {
+    "One": "Senha do cliente copiada"
+  },
   "DownloadClienteX86": {
     "One": "Cliente para Windows 32 bits"
   },
