@@ -744,5 +744,44 @@
   },
   "Experimental": {
     "One": "Experimental"
+  },
+  "Diagnostico": {
+    "One": "Diagnóstico"
+  },
+  "DiagMaquina": {
+    "One": "Máquina"
+  },
+  "DiagUsuario": {
+    "One": "Usuário"
+  },
+  "DiagUltimoEnvio": {
+    "One": "Último envio"
+  },
+  "DiagErros": {
+    "One": "Erros"
+  },
+  "DiagAvisos": {
+    "One": "Avisos"
+  },
+  "DiagEnvios": {
+    "One": "Envios"
+  },
+  "DiagVer": {
+    "One": "Ver logs"
+  },
+  "DiagSoErros": {
+    "One": "Só erros e avisos"
+  },
+  "DiagBaixar": {
+    "One": "Baixar"
+  },
+  "DiagVazio": {
+    "One": "Nenhum log recebido ainda. A Equipe envia sozinha a cada hora, ou pelo botão Enviar logs agora (Configurações > Logs)."
+  },
+  "DiagAtrasado": {
+    "One": "Sem envio há mais de 1 dia"
+  },
+  "DiagNota": {
+    "One": "Logs enviados pela Equipe (automático a cada hora). Erros e avisos contados no último envio. Guardados por 60 dias."
   }
 }

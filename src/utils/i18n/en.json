@@ -675,5 +675,44 @@
   },
   "Experimental": {
     "One": "Experimental"
+  },
+  "Diagnostico": {
+    "One": "Diagnostics"
+  },
+  "DiagMaquina": {
+    "One": "Machine"
+  },
+  "DiagUsuario": {
+    "One": "User"
+  },
+  "DiagUltimoEnvio": {
+    "One": "Last upload"
+  },
+  "DiagErros": {
+    "One": "Errors"
+  },
+  "DiagAvisos": {
+    "One": "Warnings"
+  },
+  "DiagEnvios": {
+    "One": "Uploads"
+  },
+  "DiagVer": {
+    "One": "View logs"
+  },
+  "DiagSoErros": {
+    "One": "Errors and warnings only"
+  },
+  "DiagBaixar": {
+    "One": "Download"
+  },
+  "DiagVazio": {
+    "One": "No logs received yet. The team app sends them every hour, or via Send logs now (Settings > Logs)."
+  },
+  "DiagAtrasado": {
+    "One": "No upload for more than 1 day"
+  },
+  "DiagNota": {
+    "One": "Logs sent by the team app (automatically every hour). Errors and warnings counted in the last upload. Kept for 60 days."
   }
 }

@@ -185,6 +185,12 @@ export const asyncRoutes = [
         component: () => import('@/views/oauth/index.vue'),
       },
       {
+        path: '/diag',
+        name: 'Diag',
+        meta: { title: 'Diagnostico', icon: 'Document' },
+        component: () => import('@/views/diag/index.vue'),
+      },
+      {
         path: '/userToken',
         name: 'UserToken',
         meta: { title: 'UserToken', icon: 'Ticket' /*keepAlive: true*/ },
