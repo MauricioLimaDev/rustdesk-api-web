@@ -775,6 +775,12 @@
   "DiagUsuario": {
     "One": "Usuário"
   },
+  "DiagUltimoContato": {
+    "One": "Último contato"
+  },
+  "DiagFechada": {
+    "One": "fechada"
+  },
   "DiagUltimoEnvio": {
     "One": "Último envio"
   },
@@ -800,9 +806,9 @@
     "One": "Nenhum log recebido ainda. A Equipe envia sozinha a cada 15 minutos, ou pelo botão Enviar logs agora (Configurações > Logs)."
   },
   "DiagAtrasado": {
-    "One": "Sem envio há mais de 1 dia"
+    "One": "Sem contato há mais de 1 dia"
   },
   "DiagNota": {
-    "One": "Logs enviados pela Equipe (automático a cada 15 minutos). Erros e avisos contados no último envio. Guardados por 60 dias."
+    "One": "Logs enviados pela Equipe (automático a cada 15 minutos). Último contato: a Equipe avisa a versão ao abrir, a cada 15 minutos e ao fechar, mesmo sem log novo. Erros e avisos contados no último envio. Guardados por 60 dias."
   }
 }

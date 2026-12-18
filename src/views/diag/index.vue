@@ -24,12 +24,18 @@
             </el-tooltip>
           </template>
         </el-table-column>
-        <el-table-column :label="T('DiagUltimoEnvio')" width="190">
+        <el-table-column :label="T('DiagUltimoContato')" width="200">
           <template #default="{ row }">
-            {{ row.ultimo }}
+            {{ contato(row) }}
+            <el-tag v-if="row.motivo === 'fechar'" type="info" size="small" style="margin-left: 4px">{{ T('DiagFechada') }}</el-tag>
             <el-tooltip v-if="atrasado(row)" :content="T('DiagAtrasado')">
               <el-tag type="info" size="small" style="margin-left: 4px">!</el-tag>
             </el-tooltip>
+          </template>
+        </el-table-column>
+        <el-table-column :label="T('DiagUltimoEnvio')" width="190">
+          <template #default="{ row }">
+            {{ row.ultimo }}
           </template>
         </el-table-column>
         <el-table-column :label="T('DiagErros')" width="90" align="center">
@@ -95,8 +101,10 @@
 
   const tituloDrawer = computed(() => atual.value ? `${atual.value.maquina} (${atual.value.id}) · ${atual.value.usuario}` : '')
 
+  // Sinal mais recente: envio de logs ou ping (abrir, a cada 15 min, fechar).
+  const contato = (row) => ((row.contato || '') > (row.ultimo || '') ? row.contato : row.ultimo)
   const atrasado = (row) => {
-    const d = new Date(String(row.ultimo).replace(' ', 'T'))
+    const d = new Date(String(contato(row)).replace(' ', 'T'))
     return !isNaN(d) && Date.now() - d.getTime() > 24 * 60 * 60 * 1000
   }
 

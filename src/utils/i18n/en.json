@@ -706,6 +706,12 @@
   "DiagUsuario": {
     "One": "User"
   },
+  "DiagUltimoContato": {
+    "One": "Last contact"
+  },
+  "DiagFechada": {
+    "One": "closed"
+  },
   "DiagUltimoEnvio": {
     "One": "Last upload"
   },
