@@ -707,12 +707,12 @@
     "One": "Download"
   },
   "DiagVazio": {
-    "One": "No logs received yet. The team app sends them every hour, or via Send logs now (Settings > Logs)."
+    "One": "No logs received yet. The team app sends them every 15 minutes, or via Send logs now (Settings > Logs)."
   },
   "DiagAtrasado": {
     "One": "No upload for more than 1 day"
   },
   "DiagNota": {
-    "One": "Logs sent by the team app (automatically every hour). Errors and warnings counted in the last upload. Kept for 60 days."
+    "One": "Logs sent by the team app (automatically every 15 minutes). Errors and warnings counted in the last upload. Kept for 60 days."
   }
 }

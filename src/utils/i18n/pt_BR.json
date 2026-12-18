@@ -776,12 +776,12 @@
     "One": "Baixar"
   },
   "DiagVazio": {
-    "One": "Nenhum log recebido ainda. A Equipe envia sozinha a cada hora, ou pelo botão Enviar logs agora (Configurações > Logs)."
+    "One": "Nenhum log recebido ainda. A Equipe envia sozinha a cada 15 minutos, ou pelo botão Enviar logs agora (Configurações > Logs)."
   },
   "DiagAtrasado": {
     "One": "Sem envio há mais de 1 dia"
   },
   "DiagNota": {
-    "One": "Logs enviados pela Equipe (automático a cada hora). Erros e avisos contados no último envio. Guardados por 60 dias."
+    "One": "Logs enviados pela Equipe (automático a cada 15 minutos). Erros e avisos contados no último envio. Guardados por 60 dias."
   }
 }
