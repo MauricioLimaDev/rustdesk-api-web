@@ -812,6 +812,6 @@
     "One": "Sem contato há mais de 1 dia"
   },
   "DiagNota": {
-    "One": "Logs enviados pela Equipe (automático a cada 15 minutos). Último contato: a Equipe avisa a versão ao abrir, a cada 15 minutos e ao fechar, mesmo sem log novo. Erros e avisos contados no último envio. Guardados por 60 dias."
+    "One": "Logs enviados pela Equipe (automático a cada 15 minutos). Último contato: a Equipe avisa a versão ao abrir, a cada 10 minutos e ao fechar, mesmo sem log novo. Erros e avisos contados no último envio. Guardados por 60 dias."
   }
 }
