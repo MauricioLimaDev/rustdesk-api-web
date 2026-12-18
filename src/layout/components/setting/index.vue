@@ -2,7 +2,7 @@
   <div class="setting">
     <div class="menu-item" v-if="aviso.maquinas.length">
       <el-tooltip :content="textoAviso" placement="bottom">
-        <el-button size="small" type="warning" :icon="Warning" @click="irDownloads">{{ T('AvisoEquipeBotao') }}</el-button>
+        <el-button size="small" type="warning" :icon="Warning" @click="irDownloads">{{ T('AvisoEquipeBotao') }} {{ aviso.versao_publicada }} · {{ maquinasAviso }}</el-button>
       </el-tooltip>
     </div>
     <div class="menu-item">
@@ -112,6 +112,9 @@
   const textoAviso = computed(() => aviso.value.maquinas.map(m => m.nao_instalada
     ? T('AvisoEquipeSemInstalar', { maquina: m.maquina })
     : T('AvisoEquipeVersao', { maquina: m.maquina, versao: m.versao, nova: aviso.value.versao_publicada })).join(' '))
+  // Máquinas no próprio botão: nome, ID e versão (ou "sem instalar").
+  const maquinasAviso = computed(() => aviso.value.maquinas.map(m =>
+    `${m.maquina} (ID ${m.id}) ${m.nao_instalada ? T('DiagSemInstalar') : m.versao}`).join(', '))
   const irDownloads = () => router.push({ name: 'MyDownload' })
   onMounted(async () => {
     try {
