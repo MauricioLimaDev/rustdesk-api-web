@@ -613,6 +613,27 @@
   "DownloadClienteNota": {
     "One": "Para as máquinas atendidas: só recebe acesso. Basta instalar; as próximas versões chegam sozinhas. Este link pode ser enviado ao cliente."
   },
+  "AvisoEquipeBotao": {
+    "One": "Nova versão da Equipe"
+  },
+  "AvisoEquipeTitulo": {
+    "One": "Equipe desatualizada"
+  },
+  "AvisoEquipeVersao": {
+    "One": "A Equipe da máquina {maquina} está na versão {versao}, e a versão {nova} já está disponível. Ela costuma atualizar sozinha em até 1 hora. Se continuar assim, baixe e instale pela página Downloads."
+  },
+  "AvisoEquipeSemInstalar": {
+    "One": "A Equipe da máquina {maquina} está rodando sem instalar e por isso não recebe atualizações. Baixe pela página Downloads e escolha Instalar."
+  },
+  "DiagDesatualizada": {
+    "One": "Desatualizada. Versão publicada:"
+  },
+  "DiagNaoInstalada": {
+    "One": "Rodando sem instalar: sem serviço e sem atualização automática."
+  },
+  "DiagSemInstalar": {
+    "One": "sem instalar"
+  },
   "CopiarSenhaCliente": {
     "One": "Copiar senha do cliente"
   },

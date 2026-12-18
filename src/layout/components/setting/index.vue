@@ -1,5 +1,10 @@
 <template>
   <div class="setting">
+    <div class="menu-item" v-if="aviso.maquinas.length">
+      <el-tooltip :content="textoAviso" placement="bottom">
+        <el-button size="small" type="warning" :icon="Warning" @click="irDownloads">{{ T('AvisoEquipeBotao') }}</el-button>
+      </el-tooltip>
+    </div>
     <div class="menu-item">
       <el-button size="small" :icon="Key" :loading="copiandoSenha" @click="copiarSenha">{{ T('CopiarSenhaCliente') }}</el-button>
     </div>
@@ -60,11 +65,13 @@
   import { useUserStore } from '@/store/user'
   import { useAppStore } from '@/store/app'
   import changePwdDialog from '@/components/changePwdDialog.vue'
-  import { ref } from 'vue'
+  import { computed, onMounted, ref } from 'vue'
+  import { useRouter } from 'vue-router'
+  import { meuAviso } from '@/api/diag'
   import { T } from '@/utils/i18n'
   import { useDark } from '@vueuse/core'
-  import { Sunny, Moon, Key } from '@element-plus/icons'
-  import { ElMessage } from 'element-plus'
+  import { Sunny, Moon, Key, Warning } from '@element-plus/icons'
+  import { ElMessage, ElNotification } from 'element-plus'
   import { senhaCliente } from '@/api/download'
 
   const userStore = useUserStore()
@@ -98,6 +105,25 @@
       copiandoSenha.value = false
     }
   }
+  // Aviso de Equipe desatualizada ou sem instalar nas máquinas do usuário logado
+  // (dados que a própria Equipe envia ao Diagnóstico). Notificação uma vez por sessão.
+  const router = useRouter()
+  const aviso = ref({ versao_publicada: '', maquinas: [] })
+  const textoAviso = computed(() => aviso.value.maquinas.map(m => m.nao_instalada
+    ? T('AvisoEquipeSemInstalar', { maquina: m.maquina })
+    : T('AvisoEquipeVersao', { maquina: m.maquina, versao: m.versao, nova: aviso.value.versao_publicada })).join(' '))
+  const irDownloads = () => router.push({ name: 'MyDownload' })
+  onMounted(async () => {
+    try {
+      const res = await meuAviso()
+      aviso.value = { versao_publicada: res.data?.versao_publicada || '', maquinas: res.data?.maquinas || [] }
+      const chave = 'aviso-equipe-' + aviso.value.versao_publicada
+      if (aviso.value.maquinas.length && !sessionStorage.getItem(chave)) {
+        sessionStorage.setItem(chave, '1')
+        ElNotification({ title: T('AvisoEquipeTitulo'), message: textoAviso.value, type: 'warning', duration: 0 })
+      }
+    } catch (e) { /* sem aviso */ }
+  })
   const isDark = useDark()
   // const toggleDark = useToggle(isDark)
 </script>

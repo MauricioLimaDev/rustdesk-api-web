@@ -38,3 +38,8 @@ export async function baixarArquivo (id, nome) {
   a.remove()
   URL.revokeObjectURL(url)
 }
+
+// Máquinas do usuário logado com a Equipe desatualizada ou sem instalar.
+export function meuAviso () {
+  return request({ url: '/diag/meu-aviso', method: 'get' })
+}

@@ -13,7 +13,17 @@
         <el-table-column prop="id" label="ID" width="120"/>
         <el-table-column prop="maquina" :label="T('DiagMaquina')" min-width="140"/>
         <el-table-column prop="usuario" :label="T('DiagUsuario')" width="120"/>
-        <el-table-column prop="versao" :label="T('Version')" width="100"/>
+        <el-table-column :label="T('Version')" width="150">
+          <template #default="{ row }">
+            {{ row.versao }}
+            <el-tooltip v-if="desatualizada(row)" :content="T('DiagDesatualizada') + ' ' + publicada">
+              <el-tag type="warning" size="small" style="margin-left: 4px">!</el-tag>
+            </el-tooltip>
+            <el-tooltip v-if="row.nao_instalada" :content="T('DiagNaoInstalada')">
+              <el-tag type="danger" size="small" style="margin-left: 4px">{{ T('DiagSemInstalar') }}</el-tag>
+            </el-tooltip>
+          </template>
+        </el-table-column>
         <el-table-column :label="T('DiagUltimoEnvio')" width="190">
           <template #default="{ row }">
             {{ row.ultimo }}
@@ -70,6 +80,7 @@
   import { ElMessage } from 'element-plus'
   import { T } from '@/utils/i18n'
   import { lista, envios, arquivo, baixarArquivo } from '@/api/diag'
+  import { info as infoDownloads } from '@/api/download'
 
   const dispositivos = ref([])
   const carregando = ref(false)
@@ -89,11 +100,27 @@
     return !isNaN(d) && Date.now() - d.getTime() > 24 * 60 * 60 * 1000
   }
 
+  // Versão publicada da Equipe (Downloads). Máquinas da Equipe abaixo dela ficam marcadas.
+  const publicada = ref('')
+  const menor = (a, b) => {
+    const pa = String(a).split('.'), pb = String(b).split('.')
+    for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+      const x = parseInt(pa[i] || 0), y = parseInt(pb[i] || 0)
+      if (x !== y) return x < y
+    }
+    return false
+  }
+  const desatualizada = (row) => row.id !== 'vps-relay' && !/mac|linux/i.test(row.plataforma || '') && publicada.value && row.versao && menor(row.versao, publicada.value)
+
   const carregar = async () => {
     carregando.value = true
     try {
       const res = await lista()
       dispositivos.value = res.data || []
+      try {
+        const d = await infoDownloads()
+        publicada.value = ((d.data || []).find(x => x.tipo === 'equipe') || {}).versao || ''
+      } catch (e) { publicada.value = '' }
     } finally {
       carregando.value = false
     }
