@@ -8,6 +8,10 @@
         </div>
       </template>
       <p style="margin-top: 0; color: var(--el-text-color-secondary)">{{ T('DiagNota') }}</p>
+      <p v-if="versoes.length" style="margin-top: 0; font-weight: 600">
+        {{ T('DiagVersoesPublicadas') }}:
+        <el-tag v-for="v in versoes" :key="v.tipo" type="success" style="margin-left: 6px">{{ v.nome }} {{ v.versao }}</el-tag>
+      </p>
       <el-table :data="dispositivos" v-loading="carregando" border size="small" highlight-current-row
                 @row-click="abrir" :empty-text="T('DiagVazio')" style="cursor: pointer">
         <el-table-column prop="id" label="ID" width="120"/>
@@ -110,6 +114,7 @@
 
   // Versão publicada da Equipe (Downloads). Máquinas da Equipe abaixo dela ficam marcadas.
   const publicada = ref('')
+  const versoes = ref([])
   const menor = (a, b) => {
     const pa = String(a).split('.'), pb = String(b).split('.')
     for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
@@ -128,7 +133,9 @@
       try {
         const d = await infoDownloads()
         publicada.value = ((d.data || []).find(x => x.tipo === 'equipe') || {}).versao || ''
-      } catch (e) { publicada.value = '' }
+        const nomes = { equipe: 'Equipe', cliente: 'Cliente', 'cliente-x86': 'Cliente 32 bits' }
+        versoes.value = (d.data || []).filter(x => nomes[x.tipo] && x.versao).map(x => ({ tipo: x.tipo, nome: nomes[x.tipo], versao: x.versao }))
+      } catch (e) { publicada.value = ''; versoes.value = [] }
     } finally {
       carregando.value = false
     }

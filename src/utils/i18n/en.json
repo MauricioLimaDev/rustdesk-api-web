@@ -706,6 +706,9 @@
   "DiagUsuario": {
     "One": "User"
   },
+  "DiagVersoesPublicadas": {
+    "One": "Published versions"
+  },
   "DiagUltimoContato": {
     "One": "Last contact"
   },
